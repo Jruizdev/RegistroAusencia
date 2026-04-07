@@ -1,0 +1,313 @@
+:root {
+    --color-fondo: #eee;
+    --color-panel: #fff;
+    --color-obscuro: #333;
+    --btn-hover: #555;
+    --borde-contedor: #ccc;
+    --color-rojo: #F00;
+    --input-outborder: rgba(255, 0, 0, 0.34);
+}
+
+body {
+    background-color: var(--color-fondo);
+    height: 100dvh;;
+}
+
+input:focus, select:focus {
+    box-shadow: 0 0 0 .25rem var(--input-outborder) !important;
+    border-color: var(--color-rojo) !important;
+}
+
+main {
+    width: 100%;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--color-panel);
+    margin: auto 0;
+    padding-left: 50px !important;
+
+    h4 {
+        text-transform: uppercase;
+        font-weight: bold;
+    }
+    .campo-icono {
+        background-color: #ffffff9f;
+        backdrop-filter: blur(6px);
+        border-radius: 5px;
+        z-index: 2 !important;
+    }
+    #logo {
+        max-width: 250px;
+    }
+    #aftermarket {
+        position: absolute;
+        left: 0;
+        top: 30%;
+        max-height: 50%;
+    }
+    #btn-exportar-xls {
+        background-color: #5e8345ff; 
+        color: #fff
+    }
+    #filtro-busqueda {
+        .removable-tag {
+            width: auto;
+            border: 2px solid #333;
+            border-radius: 15px;
+            padding: 5px;
+            .descripcion {
+                margin-left: 10px;
+                margin-right: 5px; 
+                font-weight: bold; 
+            }
+            button {
+                padding: 0;
+                background-color: transparent;
+                color: #FFF;
+                border: none;
+                border-radius: 100%;
+            }
+        }
+    }
+    .table-wrapper {
+        z-index: 1;
+        background-color: #ffffff9f;
+        backdrop-filter: blur(6px);
+        max-height: 500px;
+        overflow-y: auto;
+    }
+    table.tabla-ausencias {
+        margin-bottom: 0;
+        td, th {
+            background-color: transparent;
+            transition: all ease .5s;
+        }
+        th {
+            z-index: 2;
+        }
+        tr:hover {
+            td { background-color: #d6d6d668; }
+        }
+    }
+    table.tabla-motivos {
+        thead {
+            position: relative;
+
+            th {
+                top: 0;
+                position: sticky;
+                background-color: #333;
+                color: #FFF;
+                z-index: 2;
+            }
+            h5 {
+                margin: 5px 0 5px 15px;
+            }
+            button {
+                position: absolute;
+                top: 50%;
+                right: 0;
+                border: 0;
+                transform: translateY(-50%);
+                background-color: transparent;
+
+                span {
+                    color: #FFF;
+                    display: none;
+                }
+                svg {
+                    transition: all ease .3s;
+                }
+                
+                &:hover svg {
+                    transform: scale(1.2);
+                }
+            }
+        }
+        tbody {
+            tr:hover {
+                td { background-color: #d6d6d668; }
+                button.btn-eliminar {
+                    clip-path: inset(0 0 0 0%);
+                }
+            }
+            td {
+                position: relative;
+                background-color: transparent;
+                padding-left: 25px;
+                padding-right: 0;
+                transition: all ease .2s;
+
+                button.btn-eliminar {
+                    transition: all ease .3s;
+                    transition-delay: 1s;
+                    clip-path: inset(0 0 0 100%);
+                    position: absolute;
+                    top: 0;
+                    right: 0;
+                    background-color: #F00;
+                    color: #FFF;
+                    height: 100%;
+                    margin: 0;
+                    border: 0;
+                }
+                &:hover {
+                    background-color: #f0f0f0;
+                }
+            }
+        }
+    }
+    button.btn-enviar {
+        min-width: 120px;
+        min-height: 40px;
+        position: relative;
+        background-color: var(--color-obscuro);
+        color: var(--color-panel);
+        overflow: hidden;
+        
+        svg {
+            position: absolute;
+            top: 50%;
+            right: 20%;
+            transform: translateY(100%);
+            transition: all ease .3s;
+        }
+
+        &:focus-visible {
+            background-color: var(--btn-hover);
+            color: var(--color-panel);
+            box-shadow: 0 0 2px 2px #F00;
+            outline: auto;
+        }
+        &::before {
+            content: 'Enviar';
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transition: all ease .3s;
+            transform: translateX(-50%) translateY(-50%);
+        }
+
+        &:active {
+            background-color: var(--btn-hover) !important;
+            color: var(--color-panel) !important;
+        }
+        &:hover,
+        &:focus-visible {
+            background-color: var(--color-obscuro);
+            color: var(--color-panel);
+
+            svg {
+                transform: translateY(-50%);
+            }
+            &::before {
+                transform: translateX(-100%) translateY(-50%);
+            }
+        }
+    }
+    .campo-icono {
+        display: flex;
+        span {
+            background-color: #ededed;
+            padding: 5px;
+            border: 1px solid #DDD;
+            border-radius: 5px 0 0 5px;
+            border-right: 0;
+        }
+        .out {
+            animation: iconout .3s forwards;
+        }
+        .in {
+            animation: iconin .3s forwards;
+        }
+        input, select {
+            border-radius: 0 5px 5px 0;
+            border-left: none;
+        }
+        button {
+            position: relative;
+            background-color: transparent;
+            overflow: hidden;
+            border: none;
+            height: 25px;
+            width: 25px;
+            .icono-wrapper {
+                position: absolute;
+                top: 0;
+                left: 0;
+            }
+        }
+    }
+    .contenedor-wrapper {
+        width: 100%;
+        display: flex;
+        z-index: 2;
+
+        .contenedor {
+            backdrop-filter: blur(10px);
+            background-color: #ffffffb9;
+            width: 100%;
+            border: 1px solid var(--borde-contedor);
+            label {
+                font-weight: bold;
+            }
+            h5 {
+                text-transform: uppercase;
+                font-weight: bold;
+            }
+            .input-personalizado {
+                .svg-wrapper {
+                    background-color: var(--color-obscuro);
+                    border-radius: 5px 0 0 5px;
+                }
+                input {
+                    border-radius: 0 5px 5px 0;
+                }
+            }
+            .titulo {
+                background-color: var(--color-obscuro);
+                color: var(--color-panel);
+                text-transform: uppercase;
+                font-weight: bold;
+            }    
+        }
+    }
+    .btn-wrapper {
+        display: flex;
+        width: min(100%, 300px);
+        button {
+            margin-left: auto;
+        }
+    }
+}
+
+@media (min-width: 768px) {
+    main {
+        padding-left: 100px !important;
+        margin: auto;
+
+        .maxw-sm {
+            max-width: 300px;
+        }
+        table.tabla-motivos {
+            button span {
+                display: initial !important;
+            }
+        }
+    }
+}
+@media (min-width: 800px) {
+    main {
+        width: 1000px !important;
+    }
+}
+
+@keyframes iconout {
+    from { top: 0; }
+    to { top: -150%; }
+}
+@keyframes iconin {
+    from { top: 150%; }
+    to { top: 0; }
+}

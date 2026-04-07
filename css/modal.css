@@ -1,0 +1,57 @@
+.modal {
+    button.close {
+        margin-left: auto;
+        background-color: transparent;
+        border: none;
+
+        svg path {
+            fill: #CCC;
+        }
+    }
+    button {
+        border-radius: 0.375rem;
+        padding: 8px 12px;
+        border: none;
+        background-color: #DDD;
+
+        &.btn-secondary {
+            background-color: #333;
+            display: flex;
+            .spinner-border {
+                margin: auto;
+            }
+        }
+        &:hover .btn-accion,
+        &:focus .btn-accion {
+            .icono {
+                top: 50%;
+                transform: translateY(-50%) translateX(-50%);
+            }
+            span {
+                top: -150%;
+            }
+        }
+        .btn-accion {
+            width: 100px;
+            height: 100px;
+            height: auto;
+            position: relative;
+            display: flex;
+            overflow: hidden;
+            .icono {
+                transition: all ease .5s;
+                position: absolute;
+                top: 150%;
+                left: 50%;
+                transform: translateX(-50%);
+            }
+            span {
+                transition: all ease .5s;
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translateY(-50%) translateX(-50%);
+            }
+        }
+    }
+}
